@@ -37,6 +37,15 @@ export interface LoginResponse {
   user: User;
 }
 
+export interface RegisterPayload {
+  username: string;
+  email: string;
+  first_name: string;
+  last_name: string;
+  password: string;
+  password2: string;
+}
+
 export interface ChangePasswordPayload {
   old_password: string;
   new_password: string;

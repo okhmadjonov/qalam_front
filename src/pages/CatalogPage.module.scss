@@ -1,0 +1,123 @@
+@use "@/styles/mixins" as *;
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+
+  @include down(md) {
+    flex-wrap: wrap;
+  }
+}
+
+.search {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+
+  @include down(md) {
+    flex-basis: 100%;
+  }
+}
+
+.ordering {
+  flex: 0 0 220px;
+
+  select {
+    min-height: 48px;
+    border-radius: var(--radius-full);
+    padding-left: 18px;
+  }
+
+  @include down(md) {
+    flex: 1;
+
+    select {
+      min-height: 42px;
+    }
+  }
+}
+
+.filterButton {
+  height: 42px;
+
+  @include up(lg) {
+    display: none;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  font-size: 13px;
+  font-weight: 600;
+
+  &:hover {
+    background: var(--color-primary-hover);
+  }
+}
+
+.clearAll {
+  padding: 6px 8px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--color-text);
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+  margin-top: 12px;
+
+  @include down(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sidebar {
+  position: sticky;
+  top: calc(var(--header-height) + 20px);
+
+  @include down(lg) {
+    display: none;
+  }
+}
+
+.results {
+  min-width: 0;
+}
+
+.dimmed {
+  opacity: 0.55;
+  transition: opacity var(--transition);
+}
+
+.pagination {
+  margin-top: 40px;
+
+  nav {
+    padding: 20px 0 0;
+  }
+}

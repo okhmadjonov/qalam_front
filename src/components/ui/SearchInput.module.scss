@@ -38,3 +38,21 @@
     color: var(--color-text);
   }
 }
+
+// Katta variant (katalog sahifasi): dumaloq, kattaroq
+.lg {
+  .input {
+    min-height: 48px;
+    padding-left: 44px;
+    border-radius: var(--radius-full);
+    font-size: 15px;
+  }
+
+  .icon {
+    left: 16px;
+  }
+
+  .clear {
+    right: 12px;
+  }
+}

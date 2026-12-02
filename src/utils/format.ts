@@ -97,3 +97,9 @@ export function getGreeting(date = new Date()): string {
 export function pluralize(count: number, word: string): string {
   return `${formatNumber(count)} ta ${word}`;
 }
+
+/** "Abdulla Qodiriy" → "AQ" */
+export function getNameInitials(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  return `${parts[0]?.charAt(0) ?? ""}${parts[1]?.charAt(0) ?? ""}`.toUpperCase() || "?";
+}

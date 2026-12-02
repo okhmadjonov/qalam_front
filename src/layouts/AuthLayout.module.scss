@@ -1,0 +1,106 @@
+@use "@/styles/mixins" as *;
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  min-height: 100vh;
+
+  @include down(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 40px 48px;
+  background: var(--color-ink);
+  color: var(--color-ink-text);
+  overflow: hidden;
+
+  // nozik "qog'oz chiziqlari" fon bezagi
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 31px,
+    rgb(255 255 255 / 0.035) 31px,
+    rgb(255 255 255 / 0.035) 32px
+  );
+
+  @include down(lg) {
+    display: none;
+  }
+}
+
+.quote {
+  margin: auto 0;
+}
+
+.quoteText {
+  max-width: 420px;
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 40px;
+  color: var(--color-ink-muted);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+.stepIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: rgb(255 255 255 / 0.08);
+  color: var(--color-ink-text);
+}
+
+.panelFooter {
+  color: var(--color-ink-muted);
+  font-size: 13px;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  padding: 40px 24px;
+
+  @include down(sm) {
+    padding: 24px 16px;
+  }
+}
+
+.mobileLogo {
+  align-self: flex-start;
+
+  @include up(lg) {
+    display: none;
+  }
+}
+
+.formWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 32px 0;
+}

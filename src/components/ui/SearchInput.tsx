@@ -14,12 +14,21 @@ interface DebouncedSearchProps {
   placeholder?: string;
   className?: string;
   delay?: number;
+  autoFocus?: boolean;
+  size?: "md" | "lg";
 }
 
 /** Har bir harfda emas, yozish to'xtagandan keyin qidiradi */
-export function DebouncedSearch({ value, onCommit, placeholder, className, delay = 400 }: DebouncedSearchProps) {
+export function DebouncedSearch({ value, onCommit, delay = 400, ...rest }: DebouncedSearchProps) {
   const [text, setText] = useState(value);
+  const [prevValue, setPrevValue] = useState(value);
   const debounced = useDebouncedValue(text, delay);
+
+  // URL tashqaridan o'zgarsa (masalan, "Tozalash" bosilsa), input matnini ham yangilaymiz
+  if (value !== prevValue) {
+    setPrevValue(value);
+    if (value !== text.trim()) setText(value);
+  }
   const latest = useRef({ value, onCommit });
 
   useEffect(() => {
@@ -31,7 +40,7 @@ export function DebouncedSearch({ value, onCommit, placeholder, className, delay
     if (trimmed !== latest.current.value) latest.current.onCommit(trimmed);
   }, [debounced]);
 
-  return <SearchInput value={text} onChange={setText} placeholder={placeholder} className={className} />;
+  return <SearchInput value={text} onChange={setText} {...rest} />;
 }
 
 interface SearchInputProps {
@@ -39,12 +48,21 @@ interface SearchInputProps {
   onChange: (value: string) => void;
   placeholder?: string;
   className?: string;
+  autoFocus?: boolean;
+  size?: "md" | "lg";
 }
 
-export function SearchInput({ value, onChange, placeholder = "Qidirish...", className }: SearchInputProps) {
+export function SearchInput({
+  value,
+  onChange,
+  placeholder = "Qidirish...",
+  className,
+  autoFocus,
+  size = "md",
+}: SearchInputProps) {
   return (
-    <div className={clsx(styles.wrap, className)}>
-      <Search className={styles.icon} size={16} aria-hidden="true" />
+    <div className={clsx(styles.wrap, size === "lg" && styles.lg, className)}>
+      <Search className={styles.icon} size={size === "lg" ? 18 : 16} aria-hidden="true" />
       <input
         type="search"
         className={styles.input}
@@ -53,6 +71,7 @@ export function SearchInput({ value, onChange, placeholder = "Qidirish...", clas
         placeholder={placeholder}
         aria-label={placeholder}
         maxLength={100}
+        autoFocus={autoFocus}
       />
       {value && (
         <button type="button" className={styles.clear} onClick={() => onChange("")} aria-label="Tozalash">

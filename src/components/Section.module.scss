@@ -1,0 +1,63 @@
+@use "@/styles/mixins" as *;
+
+.section {
+  padding-top: 72px;
+
+  @include down(md) {
+    padding-top: 52px;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.description {
+  margin-top: 6px;
+  color: var(--color-text-muted);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background-color var(--transition-fast),
+    gap var(--transition-fast);
+
+  &:hover {
+    gap: 10px;
+    background: var(--color-surface);
+  }
+}
+
+.intro {
+  padding: 48px 0 32px;
+
+  @include down(md) {
+    padding: 28px 0 20px;
+  }
+}
+
+.eyebrow {
+  margin-bottom: 12px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.introText {
+  max-width: 640px;
+  margin-top: 10px;
+  color: var(--color-text-muted);
+  font-size: 16px;
+}
